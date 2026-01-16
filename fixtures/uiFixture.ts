@@ -24,10 +24,16 @@ const customTest = baseTest.extend<customBrowserContext & pageObjects>({
 		await use(context);
 		await context.close();
 	},
-	customPageFixture: async ({ context }, use) => {
+	customPageFixture: async ({ context, baseURL }, use) => {
 		const page = await context.newPage();
-		await page.goto('/');
-		await page.getByRole('button', { name: 'Accept all' }).click();
+		await page.goto(baseURL!);
+		console.log(`Navigated to: ${baseURL}`);
+		if (baseURL!.includes('ie')) {
+			await page.getByRole('button', { name: 'Accept all' }).click();
+		} else if (baseURL!.includes('es')) {
+			await page.getByRole('button', { name: 'Aceptar todo' }).click();
+		}
+
 		await use(page);
 	},
 	homePage: async ({ customPageFixture }, use) => {

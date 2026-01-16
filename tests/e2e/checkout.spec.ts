@@ -1,7 +1,6 @@
 import { test } from '../../fixtures/uiFixture';
 import { readTestData } from '../../src/utilities/helpers';
 
-const data = readTestData('checkout-data');
 let productConfig: any;
 
 test('Checkout flow', async ({
@@ -10,7 +9,10 @@ test('Checkout flow', async ({
 	productPage,
 	productCustomizationPage,
 	cartPage,
-}) => {
+}, testInfo) => {
+	const country = testInfo.project.name.toLowerCase(); // ie | gb
+	const data = readTestData(`checkout-data-${country}`);
+
 	await test.step('Navigate to product and customize page', async () => {
 		await homePage.clickHeaderNavigationLink(data.navLink);
 		await categoryPage.clickCategoryItem(data.category.main, data.category.sub);

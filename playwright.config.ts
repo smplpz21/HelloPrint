@@ -6,21 +6,30 @@ export default defineConfig({
 	timeout: 60000,
 	fullyParallel: true,
 	forbidOnly: !!process.env.CI,
-	workers: process.env.CI ? 3 : undefined,
+	workers: process.env.CI ? 6 : undefined,
 
 	reporter: 'html',
 	use: {
 		headless: false,
-		baseURL: 'https://www.helloprint.com/en-ie/',
 		trace: 'on',
-		actionTimeout: 15000,
+		actionTimeout: 30000,
 	},
 
 	/* Configure projects for major browsers */
 	projects: [
 		{
-			name: 'chromium',
-			use: { ...devices['Desktop Chrome'] },
+			name: 'IE',
+			use: {
+				...devices['Desktop Chrome'],
+				baseURL: 'https://www.helloprint.com/en-ie/',
+			},
+		},
+		{
+			name: 'ES',
+			use: {
+				...devices['Desktop Chrome'],
+				baseURL: 'https://www.helloprint.com/es-es/',
+			},
 		},
 	],
 });

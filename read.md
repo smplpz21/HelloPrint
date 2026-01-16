@@ -1,171 +1,205 @@
-HelloPrint Playwright E2E Tests
+# HelloPrint Playwright E2E Tests
 
-This repository contains end-to-end (E2E) tests for the HelloPrint checkout flow using Playwright
-.
-The focus is on validating critical business flows such as product selection, cart behavior, duplication, editing, and pricing consistency.
+This repository contains end-to-end (E2E) tests for the HelloPrint website using **Playwright** and **TypeScript**. The project follows the Page Object Model (POM) pattern and is built to be **locale-aware** (e.g., EN, ES).
 
-📁 Project Structure
+---
+
+## 📁 Project Structure
+
+```
 .
-├── fixtures
-│ └── uiFixture.ts
 ├── src
-│ ├── pages
-│ │ ├── BasePage.ts
-│ │ ├── CartPage.ts
-│ │ ├── CategoryPage.ts
-│ │ ├── HomePage.ts
-│ │ ├── ProductCustomizationPage.ts
-│ │ └── ProductPage.ts
-│ ├── testData
-│ │ └── checkout-data.json
-│ └── utilities
-│ └── helpers.ts
+│   ├── pages
+│   │   ├── BasePage.ts
+│   │   ├── CartPage.ts
+│   │   ├── CategoryPage.ts
+│   │   ├── HomePage.ts
+│   │   ├── ProductCustomizationPage.ts
+│   │   └── ProductPage.ts
+│   ├── testData
+│   │   ├── checkout-data-es.json
+│   │   └── checkout-data-ie.json
+│   └── utilities
+│       └── helpers.ts
 ├── tests
-│ ├── checkout.spec.ts
-│ ├── checkout-duplicate-product.spec.ts
-│ └── checkout-edit-product.spec.ts
+│   └── e2e
+│       ├── checkout.spec.ts
+│       ├── checkout-edit-product.spec.ts
+│       └── checkout-duplicate-product.spec.ts
+├── fixtures
+│   └── uiFixture.ts
 ├── playwright.config.ts
 ├── package.json
 └── README.md
+```
 
-⚙️ Setup
+---
 
-1. Install dependencies
-   npm install
+## 🚀 Getting Started
 
-2. Install Playwright browsers
-   npx playwright install
+### 1. Install dependencies
 
-▶️ Running Tests
-Run all tests
+```bash
+npm install
+```
+
+### 2. Install Playwright browsers
+
+```bash
+npx playwright install
+```
+
+---
+
+## ▶️ Running Tests
+
+### Run tests per country / locale
+
+This project uses Playwright **projects** to separate countries/locales.
+
+- **Spain (ES)**
+
+```bash
+npx playwright test --project="ES"
+```
+
+- **Ireland (IE)**
+
+```bash
+npx playwright test --project="IE"
+```
+
+> These projects are defined in `playwright.config.ts` and configure baseURL, locale, and other country-specific settings.
+
+---
+
+### Run all tests
+
+```bash
 npx playwright test
+```
 
-Run a specific test
-npx playwright test tests/checkout.spec.ts
+### Run with UI mode
 
-Run in headed mode
+```bash
+npx playwright test --ui
+```
+
+### Run a specific test
+
+```bash
+npx playwright test tests/e2e/checkout.spec.ts
+```
+
+### Run in headed mode
+
+```bash
 npx playwright test --headed
+```
 
-Debug mode
-npx playwright test --debug
+---
 
-📊 Reports
+## 🌍 Locale Awareness
+
+This project supports multiple locales (e.g., `en`, `es`).
+
+Selectors and assertions are written to be:
+
+- Locale-safe (using regex)
+- Structure-based (not text-only)
+- Resilient to translations
+
+Test data is separated per locale:
+
+```
+src/testData/
+├── checkout-data-es.json
+└── checkout-data-ie.json
+```
+
+---
+
+## 🧱 Page Object Model (POM)
+
+Each page has its own class under `src/pages/`.
+
+Example:
+
+- `HomePage.ts`
+- `ProductPage.ts`
+- `ProductCustomizationPage.ts`
+- `CartPage.ts`
+
+This keeps:
+
+- Tests readable
+- Locators centralized
+- Logic reusable
+
+---
+
+## 🧪 Example Test Flow
+
+The checkout flow typically:
+
+1. Opens homepage
+2. Selects a product
+3. Customizes SKU options
+4. Adds to cart
+5. Duplicates or edits product
+6. Validates cart state
+7. Validates pricing
+
+---
+
+## ✅ Best Practices Followed
+
+- Role-based locators (`getByRole`)
+- Regex for i18n safety
+- Structural selectors (not brittle CSS)
+- `expect.poll()` for async UI updates
+- Page Object Model
+- Reusable utilities
+
+---
+
+## 📊 Reports
 
 After running tests, open the HTML report:
 
+```bash
 npx playwright show-report
+```
 
-🧪 Test Coverage
-Main Flow
+---
 
-tests/checkout.spec.ts
+## 🛠 Troubleshooting
 
-Navigate to product categories
+### Timeout issues
 
-Select a product
+- Check if locator is locale-safe
+- Avoid hardcoded English labels
+- Prefer structural selectors
 
-Customize product options
+### Flaky tests
 
-Add to cart
+- Avoid `waitForTimeout`
+- Use `expect().toBeVisible()`
+- Wait on UI state, not load states
 
-Validate cart content
+---
 
-Validate prices
+## 📌 Notes
 
-Extra Tests (Part 2)
+See `TEST-NOTES.md` for:
 
-tests/checkout-duplicate-product.spec.ts
+- CI/CD prioritization
+- Coverage explanation
 
-Duplicate a product from cart
+---
 
-Validate duplicated item count
+## 👤 Author
 
-Validate duplicated SKU values
+Sam Lopez - QA Engineer
 
-Validate duplicated price
-
-Validate total articles price
-
-tests/checkout-edit-product.spec.ts
-
-Edit a product from the cart
-
-Update SKU selections
-
-Validate updated values
-
-Validate recalculated prices
-
-🏗 Architecture
-
-This project follows the Page Object Model (POM) pattern.
-
-Why POM?
-
-Cleaner test files
-
-Reusable logic
-
-Centralized selectors
-
-Easier maintenance
-
-Better scalability
-
-All page logic lives in:
-
-src/pages/
-
-📦 Test Data
-
-Static test data is stored in:
-
-src/testData/checkout-data.json
-
-This enables:
-
-Data-driven testing
-
-Easier localization
-
-Reusable configurations
-
-Cleaner tests
-
-🧠 Utilities
-
-Shared helpers are located in:
-
-src/utilities/helpers.ts
-
-Examples:
-
-Text normalization
-
-Price parsing
-
-Locale-safe utilities
-
-✅ Best Practices Used
-
-No hard waits (waitForTimeout)
-
-Auto-waiting via Playwright assertions
-
-Stable locators
-
-Page Object Model
-
-Business-logic validations
-
-Index-safe element handling
-
-Data-driven approach
-
-🛠 Tech Stack
-
-Playwright
-
-TypeScript
-
-Page Object Model (POM)
+---

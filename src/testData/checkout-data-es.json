@@ -1,0 +1,16 @@
+{
+	"selectionsConfig": {
+		"Size": "A6",
+		"Material type": "Sin laminar",
+		"Finishing": "Estándar",
+		"Printing options": "Impresión a una cara",
+		"Bundling": "de 250 ejemplares",
+		"Print run": "500"
+	},
+	"navLink": "Todos los productos",
+	"category": {
+		"main": "Marketing",
+		"sub": "Flyers"
+	},
+	"product": "Flyers publicitarios"
+}

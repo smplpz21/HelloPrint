@@ -5,22 +5,19 @@ export default class ProductCustomizationPage extends BasePage {
 	private skuSteps: Locator;
 	private totalPrice: Locator;
 	private productTitle: Locator;
-	private addToCartButton: Locator;
-	private printRunValue: Locator;
 
 	constructor(readonly page: Page) {
 		super(page);
+
 		this.skuSteps = page.locator('.sku-step');
-		this.printRunValue = page
-			.locator('.sku-step__title', { hasText: 'Print run' })
-			.locator('.sku-step__title-text');
 		this.totalPrice = page.locator('.sku-total-price__value[data-price]');
 		this.productTitle = page.locator('h1.sku-title');
-		this.addToCartButton = page.getByRole('button', { name: 'Order with my own design' });
 	}
 
-	private addToCartbutton(buttonName: string) {
-		return this.page.getByRole('button', { name: buttonName });
+	private addToCartButton() {
+		return this.page.getByRole('button', {
+			name: /add to cart|order with my own design|añadir al carrito|pedido/i,
+		});
 	}
 
 	private skuOption(optionName: string): Locator {
@@ -60,11 +57,6 @@ export default class ProductCustomizationPage extends BasePage {
 			}
 		}
 
-		const printRun = await this.printRunValue.textContent();
-		if (printRun) {
-			values['Print run'] = printRun.trim();
-		}
-
 		return values;
 	}
 
@@ -87,9 +79,10 @@ export default class ProductCustomizationPage extends BasePage {
 		};
 	}
 
-	async clickOrderWithMyOwnDesignButton(buttonName: string = 'Add to cart') {
-		await this.addToCartbutton(buttonName).click();
-		await this.page.waitForLoadState('domcontentloaded');
-		await expect(this.page).toHaveURL(/\/basket/);
+	async clickOrderWithMyOwnDesignButton() {
+		const button = this.addToCartButton();
+		await button.waitFor({ state: 'visible' });
+		await button.click();
+		await this.page.waitForURL(/\/(basket|pedido)/);
 	}
 }

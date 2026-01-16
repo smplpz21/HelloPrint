@@ -1,0 +1,17 @@
+{
+	"selectionsConfig": {
+		"Size": "A6",
+		"Material type": "Uncoated",
+		"Finishing": "Standard",
+		"Printing options": "Single-sided printing",
+		"Bundling": "Bundled per 250",
+		"Print run": "500"
+	},
+	"navLink": "All products",
+	"category": {
+		"main": "Promotional print",
+		"sub": "Flyers"
+	},
+	"product": "Classic Flyers",
+	"addToCartButtonText": "Order with my own design"
+}

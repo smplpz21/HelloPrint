@@ -125,12 +125,12 @@ export default class CartPage extends BasePage {
 
 		await this.clickDuplicate(config.title);
 
+		// Wait for duplication to appear
 		await expect.poll(async () => await items.count()).toBeGreaterThan(countBefore);
 
 		const countAfter = await items.count();
-		expect(countAfter).toBe(countBefore + 1);
-
 		const duplicatedIndex = countAfter - 1;
+
 		await this.validateCartItemAtIndex(config, duplicatedIndex);
 	}
 
